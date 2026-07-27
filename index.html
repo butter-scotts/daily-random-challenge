@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Random Challenge</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+      background: linear-gradient(135deg, #fdf2f8, #e0f2fe);
+    }
+    main {
+      width: min(100%, 560px);
+      padding: 42px 30px;
+      text-align: center;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 18px 50px rgba(31, 41, 55, 0.14);
+    }
+    h1 { margin: 0 0 10px; font-size: 2rem; }
+    p { color: #6b7280; }
+    #challenge {
+      min-height: 120px;
+      display: grid;
+      place-items: center;
+      margin: 28px 0;
+      padding: 24px;
+      border-radius: 16px;
+      background: #f3f4f6;
+      font-size: 1.35rem;
+      font-weight: bold;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      color: white;
+      background: #7c3aed;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #6d28d9; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Daily Random Challenge</h1>
+    <p>Need a tiny spark? Try this.</p>
+    <div id="challenge">Press the button for a challenge.</div>
+    <button id="new-challenge">Give me a challenge</button>
+  </main>
+
+  <script>
+    const challenges = [
+      "Take a five-minute walk without your phone.",
+      "Text someone you appreciate them.",
+      "Learn one new word and use it today.",
+      "Make a tiny doodle in under two minutes.",
+      "Put on a song you have not heard in a year.",
+      "Do ten slow stretches.",
+      "Write down one thing you are looking forward to.",
+      "Take one photo of something beautiful nearby."
+    ];
+
+    const display = document.getElementById("challenge");
+    const button = document.getElementById("new-challenge");
+
+    button.addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * challenges.length);
+      display.textContent = challenges[randomIndex];
+    });
+  </script>
+</body>
+</html>
